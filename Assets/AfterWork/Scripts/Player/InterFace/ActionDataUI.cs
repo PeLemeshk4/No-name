@@ -35,7 +35,8 @@ public class ActionDataUI : MonoBehaviour
             + "Attack Count: " + actionTracker.AttackCount.ToString() + "\n"
             + "Idle Time: " + actionTracker.IdleTime.ToString() + "\n"
             + "Stealth Time: " + actionTracker.StealthTime.ToString() + "\n"
-            + "killed Enemy: " + actionTracker.KilledEnemy.ToString();
+            + "Killed Enemies: " + actionTracker.KilledEnemies.ToString() + "\n"
+            + "Destroyed Boxes : " + actionTracker.DestroyedBoxes.ToString();
 
     }
 }

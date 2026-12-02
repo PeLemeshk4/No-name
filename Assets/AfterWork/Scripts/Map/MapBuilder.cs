@@ -50,14 +50,16 @@ public class MapBuilder : MonoBehaviour
         enabled = true;
     }
 
-    public List<GameObject> BuildFloor(MapFloor floor, bool isBottom, GameObject enemyPfb, CMSEntity enemyModel)
+    public (List<GameObject>, List<GameObject>) BuildFloor(MapFloor floor, bool isBottom,
+        GameObject enemyPfb, CMSEntity enemyModel, GameObject boxPfb, CMSEntity boxModel)
     {
         Tilemap tileMap = isBottom ? lowerPlatform : upperPlatform;
         BuildPlatforms(floor, tileMap);
         List<GameObject> enemies = BuildEnemies(floor, tileMap, enemyPfb, enemyModel);
         BuildPuddles(floor, tileMap, puddleTile);
+        List<GameObject> boxes = BuildBoxes(floor, tileMap, boxPfb, boxModel);
 
-        return enemies;
+        return (enemies, boxes);
     }
 
     public void BuildPlatforms(MapFloor floor, Tilemap tileMap)
@@ -106,10 +108,26 @@ public class MapBuilder : MonoBehaviour
             {
                 GameObject enemyObject = Factory.Create(enemyPfb, enemyModel);
                 enemyObject.transform.parent = tileMap.transform;
-                enemyObject.transform.localPosition = new Vector3(enemyData.Item2, floor.Platforms[i].Y + 2, 0);
+                enemyObject.transform.localPosition = new Vector3(enemyData.Item2, floor.Platforms[i].Y + 1, 0);
                 enemies.Add(enemyObject);
             }
         }
         return enemies;
+    }
+
+    public List<GameObject> BuildBoxes(MapFloor floor, Tilemap tileMap, GameObject boxPfb, CMSEntity boxModel)
+    {
+        List<GameObject> boxes = new List<GameObject>();
+        foreach (int i in floor.BoxesNumbers)
+        {
+            foreach (int x in floor.Boxes[i])
+            {
+                GameObject boxObject = Factory.Create(boxPfb, boxModel);
+                boxObject.transform.parent = tileMap.transform;
+                boxObject.transform.localPosition = new Vector3(x, floor.Platforms[i].Y + 1, 0);
+                boxes.Add(boxObject);
+            }
+        }
+        return boxes;
     }
 }

@@ -6,12 +6,16 @@ public class EnemyTestInitializer : Initializer
     [SerializeField] private HealthController healthController;
     [SerializeField] private AttackHandler attackHandler;
 
+    private DamageHandler damageHandler;
+    public DamageHandler DamageHandler { get { return damageHandler; } }
+
     public override void Init(CMSEntity model)
     {
         healthController = GetComponent<HealthController>();
         attackHandler = GetComponent<AttackHandler>();
 
         healthController.Init(model.Get<TagHealth>());
-        attackHandler.Init(healthController);
+        damageHandler = new DamageHandler(healthController);
+        attackHandler.Init(damageHandler);
     }
 }

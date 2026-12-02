@@ -23,14 +23,12 @@ public class HealthController : Controller
     public override bool TryConsume(float amount)
     {
         if (tagHealth.IsEndless) return true;
+        if (value <= 0) return false;
 
         value -= amount;
         if (value <= 0)
         {
             HealthIsNull?.Invoke(this, new EventArgs());
-
-            // пока так
-            GameObject.Destroy(gameObject);
         }
         return true;
     }

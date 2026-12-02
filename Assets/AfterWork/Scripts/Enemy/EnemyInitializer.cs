@@ -15,6 +15,9 @@ public class EnemyInitializer : Initializer
     [Header("NotAutoAdd")]
     [SerializeField] private DetectorPlayerInCircle detector;
 
+    private DamageHandler damageHandler;
+    public DamageHandler DamageHandler { get {  return damageHandler; } }
+
     public override void Init(CMSEntity model)
     {
         rb = GetComponent<Rigidbody2D>();
@@ -28,7 +31,8 @@ public class EnemyInitializer : Initializer
         moveAbility.Init(model.Get<TagSpeed>());
         activeWeapon.Init(CMS.Get<CMSEntity>(model.Get<TagWeapon>().Weapon.GetId()));
         healthController.Init(model.Get<TagHealth>());
-        attackHandler.Init(healthController);
+        damageHandler = new DamageHandler(healthController);
+        attackHandler.Init(damageHandler);
         enemyAI.Init();
     }
 }

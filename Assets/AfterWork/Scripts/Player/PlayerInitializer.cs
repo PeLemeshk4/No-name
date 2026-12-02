@@ -23,6 +23,8 @@ public class PlayerInitializer : Initializer
     [SerializeField] private GameObject look;
     [SerializeField] private SoundMaker soundMaker;
 
+    private DamageHandler damageHandler;
+    public DamageHandler DamageHandler { get { return damageHandler; } }
     public AttackAbility AttackAbility { get; private set; }
     public StateManager StateManager { get; private set; }
     public AnimationManager AnimationManager {  get; private set; }
@@ -53,7 +55,8 @@ public class PlayerInitializer : Initializer
         activeWeapon.Init(CMS.Get<CMSEntity>(model.Get<TagWeapon>().Weapon.GetId()));
         AttackAbility = new AttackAbility();
         healthController.Init(model.Get<TagHealth>());
-        attackHandler.Init(healthController);
+        damageHandler = new DamageHandler(healthController);
+        attackHandler.Init(damageHandler);
         effectHandler.Init();
         circleTimer.Init();
 

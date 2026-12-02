@@ -6,10 +6,12 @@ public class G : MonoBehaviour
 {
     private CMSEntity playerModel;
     private CMSEntity enemyModel;
+    private CMSEntity boxModel;
     private CMSEntity mapModel;
 
     private GameObject playerPfb;
     private GameObject enemyPfb;
+    private GameObject boxPfb;
 
     private MapGenerator mapGenerator;
     private MapBuilder mapBuilder;
@@ -38,6 +40,8 @@ public class G : MonoBehaviour
         playerModel = CMS.Get<CMSEntity>("CMS/Prefabs/Models/Entities/PlayerModel");
         enemyPfb = Resources.Load<GameObject>("CMS/Prefabs/GameObjects/EnemyTest");
         enemyModel = CMS.Get<CMSEntity>("CMS/Prefabs/Models/Entities/EnemyTestModel");
+        boxPfb = Resources.Load<GameObject>("CMS/Prefabs/GameObjects/Map/Box");
+        boxModel = CMS.Get<CMSEntity>("CMS/Prefabs/Models/BoxModel");
         mapModel = CMS.Get<CMSEntity>("CMS/Prefabs/Models/MapModel");
 
         cam = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
@@ -75,16 +79,26 @@ public class G : MonoBehaviour
 
         mapGenerator = new MapGenerator(playerModel, cam, 0.7f);
         lowerFloor = mapGenerator.GenerateMapFloor(mapModel);
-        upperFloor = mapGenerator.GenerateMapFloor(mapModel, puddles:false, enemies:false);
+        upperFloor = mapGenerator.GenerateMapFloor(mapModel, puddles:false, enemies:false, boxes:false);
 
-        List<GameObject> enemies = mapBuilder.BuildFloor(lowerFloor, true, enemyPfb, enemyModel);
-        mapBuilder.BuildFloor(upperFloor, false, enemyPfb, enemyModel);
+        List<GameObject> enemies;
+        List<GameObject> boxes;
+        (enemies, boxes) = mapBuilder.BuildFloor(lowerFloor, true, enemyPfb, enemyModel, boxPfb, boxModel);
+        mapBuilder.BuildFloor(upperFloor, false, enemyPfb, enemyModel, boxPfb, boxModel);
 
         foreach (GameObject enemy in enemies)
         {
             if (enemy.TryGetComponent<HealthController>(out HealthController hC))
             {
                 hC.HealthIsNull += playerActionTracker.EnemyDead;
+            }
+        }
+
+        foreach (GameObject box in boxes)
+        {
+            if (box.TryGetComponent<Box>(out Box b))
+            {
+                b.IsDestroyed += playerActionTracker.BoxDestroyed;
             }
         }
     }

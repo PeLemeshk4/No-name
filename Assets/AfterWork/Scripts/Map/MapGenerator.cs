@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Build.Pipeline.Tasks;
 using UnityEngine;
 
 public enum TypeEnemy
@@ -17,6 +18,8 @@ public class MapFloor
     private HashSet<int> puddlesNumbers;
     private List<List<(TypeEnemy, int)>> enemies;
     private HashSet<int> enemiesNumbers;
+    private List<List<int>> boxes;
+    private HashSet<int> boxesNumbers;
 
     public int Length { get { return length; } }
     public int MaxY { get { return maxY;  } }
@@ -26,6 +29,8 @@ public class MapFloor
     public HashSet<int> PuddlesNumbers { get { return puddlesNumbers; } }
     public List<List<(TypeEnemy, int)>> Enemies { get { return enemies; } }
     public HashSet<int> EnemiesNumbers {  get { return enemiesNumbers; } }
+    public List<List<int>> Boxes { get { return boxes; } }
+    public HashSet<int> BoxesNumbers { get { return boxesNumbers; } }
 
     public MapFloor(int maxY)
     {
@@ -34,6 +39,8 @@ public class MapFloor
         enemiesNumbers = new HashSet<int>();
         puddles = new List<List<Vector2Int>>();
         puddlesNumbers = new HashSet<int>();
+        boxes = new List<List<int>>();
+        boxesNumbers = new HashSet<int>();
         this.maxY = maxY;
     }
 
@@ -60,6 +67,7 @@ public class MapFloor
         platforms.Add(coordinate);
         enemies.Add(new List<(TypeEnemy, int)>());
         puddles.Add(new List<Vector2Int>());
+        boxes.Add(new List<int>());
         platformsCount++;
         length = coordinate.X2;
         return true;
@@ -85,6 +93,17 @@ public class MapFloor
         enemiesNumbers.Add(platformNumber);
         return true;
     }
+
+    public bool AddBox(int platformNumber, int coordinate)
+    {
+        if (platformNumber >= platformsCount) return false;
+        if (coordinate < platforms[platformNumber].X1
+            || coordinate > platforms[platformNumber].X2) return false;
+
+        boxes[platformNumber].Add(coordinate);
+        boxesNumbers.Add(platformNumber);
+        return true;
+    }
 }
 
 public class MapGenerator
@@ -96,7 +115,8 @@ public class MapGenerator
         maxOffset = (int)(cam.orthographicSize * maxPercentOffset);
     }
 
-    public MapFloor GenerateMapFloor(CMSEntity mapModel, bool platforms = true, bool puddles = true, bool enemies = true)
+    public MapFloor GenerateMapFloor(CMSEntity mapModel, bool platforms = true,
+        bool puddles = true, bool enemies = true, bool boxes = true)
     {
         MapFloor floor = new MapFloor(maxOffset);
 
@@ -114,6 +134,11 @@ public class MapGenerator
         {
             TagMapEnemies tagME = mapModel.Get<TagMapEnemies>();
             GenerateEnemies(floor, tagME.PlacesCount, tagME.P);
+        }
+        if (boxes)
+        {
+            TagMapBoxes tagMB = mapModel.Get<TagMapBoxes>();
+            GenerateBoxes(floor, tagMB.PlacesCount, tagMB.P);
         }
 
         return floor;
@@ -195,6 +220,20 @@ public class MapGenerator
             PlatformCoordinate coordinate = floor.Platforms[i];
             int x = Random.Range(coordinate.X1, coordinate.X2);
             floor.AddEnemy(i, TypeEnemy.Melee, x);
+        }
+    }
+
+    public void GenerateBoxes(MapFloor floor, int placesCount, float p)
+    {
+        int spotsCount = (int)(placesCount * p);
+        if (spotsCount == 0) return;
+        List<int> BoxSpotNumbers = DistributeSpots(floor, spotsCount);
+
+        foreach (int i in BoxSpotNumbers)
+        {
+            PlatformCoordinate coordinate = floor.Platforms[i];
+            int x = Random.Range(coordinate.X1, coordinate.X2);
+            floor.AddBox(i, x);
         }
     }
 

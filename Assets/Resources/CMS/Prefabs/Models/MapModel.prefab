@@ -49,6 +49,7 @@ MonoBehaviour:
   - rid: 9155168327873855571
   - rid: 6796072849793089610
   - rid: 6796072783102607434
+  - rid: 6796073167531016266
   references:
     version: 2
     RefIds:
@@ -63,6 +64,11 @@ MonoBehaviour:
         PlacesCount: 10
         P: 0.7
         MinMaxLength: {x: 3, y: 3}
+    - rid: 6796073167531016266
+      type: {class: TagMapBoxes, ns: , asm: Assembly-CSharp}
+      data:
+        PlacesCount: 18
+        P: 1
     - rid: 9155168327873855571
       type: {class: TagMapPlatforms, ns: , asm: Assembly-CSharp}
       data:

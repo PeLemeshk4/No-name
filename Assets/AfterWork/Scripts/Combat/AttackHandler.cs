@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class AttackHandler : MonoBehaviour
 {
-    private HealthController healthController;
+    private DamageHandler damageHandler;
 
     public event EventHandler<ValueChangedEventArgs<bool>> hasBeenAttacked;
 
@@ -11,16 +11,16 @@ public class AttackHandler : MonoBehaviour
     {
         enabled = false;
     }
-    public void Init(HealthController healthController)
+    public void Init(DamageHandler dH)
     {
-        this.healthController = healthController;
+        damageHandler = dH;
 
         enabled = true;
     }
 
     public void TryProcessAttack(float damage, Transform attackTransform)
     {
-        healthController?.TryConsume(damage);
+        damageHandler.ProcessDamage(damage);
 
         hasBeenAttacked?.Invoke(this, new ValueChangedEventArgs<bool>(false, true));
     }

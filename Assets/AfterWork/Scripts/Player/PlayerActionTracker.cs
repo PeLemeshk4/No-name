@@ -12,7 +12,8 @@ public class PlayerActionTracker : MonoBehaviour
     public int AttackCount { get; private set; } = 0;
     public float IdleTime { get; private set; } = 0.0f;
     public float StealthTime { get; private set; } = 0.0f;
-    public int KilledEnemy { get; private set; } = 0;
+    public int KilledEnemies { get; private set; } = 0;
+    public int DestroyedBoxes { get; private set; } = 0;
 
     public event EventHandler<EventArgs> Changed;
 
@@ -67,7 +68,8 @@ public class PlayerActionTracker : MonoBehaviour
         AttackCount = 0;
         IdleTime = 0.0f;
         StealthTime = 0.0f;
-        KilledEnemy = 0;
+        KilledEnemies = 0;
+        DestroyedBoxes = 0;
 
         Changed?.Invoke(this, EventArgs.Empty);
     }
@@ -90,7 +92,14 @@ public class PlayerActionTracker : MonoBehaviour
     {
         if (!isTracking) return;
 
-        KilledEnemy++;
+        KilledEnemies++;
+    }
+    
+    public void BoxDestroyed(object o, EventArgs e)
+    {
+        if (!isTracking) return;
+
+        DestroyedBoxes++;
     }
 
     private void StateChanged(object o, ValueChangedEventArgs<States> e)
