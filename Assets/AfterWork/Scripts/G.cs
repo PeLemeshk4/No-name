@@ -103,6 +103,12 @@ public class G : MonoBehaviour
         }
     }
 
+    public void SaveActionData()
+    {
+        playerActionTracker.SaveData();
+        playerActionTracker.ResetData();
+    }
+
     // Добавление тэга (словарь не поддерживается в инспекторе этого CMS) 
     private void AddStatesAndVolumes()
     {

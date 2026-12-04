@@ -1150,7 +1150,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Enemy
+  m_text: Save Data
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2354,7 +2354,7 @@ GameObject:
   - component: {fileID: 2058547663}
   - component: {fileID: 2058547662}
   m_Layer: 5
-  m_Name: CreateEnemy
+  m_Name: SaveData
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2426,7 +2426,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1059948815}
         m_TargetAssemblyTypeName: G, Assembly-CSharp
-        m_MethodName: CreateEnemy
+        m_MethodName: SaveActionData
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

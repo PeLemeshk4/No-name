@@ -1,15 +1,22 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 public class PlayerActionTracker : MonoBehaviour
 {
-    private bool isTracking = false;
+    private string filePath;
+    private string fileName;
 
+    private bool isTracking = false;
     private States state;
 
     public float TotalTime { get; private set; } = 0.0f;
+    public float TotalCoveredDistance { get; private set; } = 0.0f;
+    public float AverageSpeed { get; private set; } = 0.0f;
     public int DashCount { get; private set; } = 0;
     public int AttackCount { get; private set; } = 0;
+    public int ParryCount {  get; private set; } = 0;
     public float IdleTime { get; private set; } = 0.0f;
     public float StealthTime { get; private set; } = 0.0f;
     public int KilledEnemies { get; private set; } = 0;
@@ -27,6 +34,13 @@ public class PlayerActionTracker : MonoBehaviour
         attackAbility.IsAttacked += Attack;
         sM.StateChanged += StateChanged;
         state = sM.CurrentState;
+
+        fileName = "Data.txt";
+        filePath = Application.dataPath + "/" + fileName;
+        if (File.Exists(filePath))
+        {
+            File.Create(filePath).Close();
+        }
 
         enabled = true;
     }
@@ -72,6 +86,45 @@ public class PlayerActionTracker : MonoBehaviour
         DestroyedBoxes = 0;
 
         Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private string CreateDataString(List<object> data)
+    {
+        string dataString = "";
+        foreach (object o in data)
+        {
+            dataString += o.ToString() + ";";
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            dataString += "0";
+            if (i != 2)
+            {
+                dataString += ";";
+            }
+        }
+        return dataString;
+    }
+
+    private string GetDataString()
+    {
+        string dataString = CreateDataString(new List<object> { TotalTime, IdleTime,
+            StealthTime, DashCount, AttackCount, KilledEnemies, DestroyedBoxes });
+        return dataString;
+    }
+
+    public void SaveData()
+    {
+        File.AppendAllText(filePath, GetDataString() + "\n");
+    }
+
+    public void ClearDataFile()
+    {
+        if (File.Exists(filePath))
+        {
+            File.Delete(filePath);
+        }
+        File.Create(filePath).Close();
     }
 
     private void Dash(object o, EventArgs e)
