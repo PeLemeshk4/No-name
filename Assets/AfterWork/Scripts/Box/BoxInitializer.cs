@@ -18,7 +18,6 @@ public class BoxInitializer : Initializer
         healthController.Init(model.Get<TagHealth>());
         damageHandler = new DamageHandler(healthController);
         attackHandler.Init(damageHandler); 
-
         box.Init(healthController);
     }
 }

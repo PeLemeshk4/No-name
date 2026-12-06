@@ -18,8 +18,10 @@ public class MapFloor
     private HashSet<int> puddlesNumbers;
     private List<List<(TypeEnemy, int)>> enemies;
     private HashSet<int> enemiesNumbers;
+    private int enemiesCount = 0;
     private List<List<int>> boxes;
     private HashSet<int> boxesNumbers;
+    private int boxesCount = 0;
 
     public int Length { get { return length; } }
     public int MaxY { get { return maxY;  } }
@@ -29,8 +31,10 @@ public class MapFloor
     public HashSet<int> PuddlesNumbers { get { return puddlesNumbers; } }
     public List<List<(TypeEnemy, int)>> Enemies { get { return enemies; } }
     public HashSet<int> EnemiesNumbers {  get { return enemiesNumbers; } }
+    public int EnemiesCount { get { return enemiesCount; } } 
     public List<List<int>> Boxes { get { return boxes; } }
     public HashSet<int> BoxesNumbers { get { return boxesNumbers; } }
+    public int BoxesCount { get { return boxesCount; } }
 
     public MapFloor(int maxY)
     {
@@ -89,6 +93,7 @@ public class MapFloor
         if (coordinate < platforms[platformNumber].X1
             || coordinate > platforms[platformNumber].X2) return false;
 
+        enemiesCount++;
         enemies[platformNumber].Add((type, coordinate));
         enemiesNumbers.Add(platformNumber);
         return true;
@@ -100,6 +105,7 @@ public class MapFloor
         if (coordinate < platforms[platformNumber].X1
             || coordinate > platforms[platformNumber].X2) return false;
 
+        boxesCount++;
         boxes[platformNumber].Add(coordinate);
         boxesNumbers.Add(platformNumber);
         return true;
@@ -110,15 +116,21 @@ public class MapGenerator
 {
     private int maxOffset;
 
-    public MapGenerator(CMSEntity playerModel, Camera cam, float maxPercentOffset)
+    public MapGenerator(Camera cam, float maxPercentOffset)
     {
         maxOffset = (int)(cam.orthographicSize * maxPercentOffset);
     }
 
-    public MapFloor GenerateMapFloor(CMSEntity mapModel, bool platforms = true,
+    public MapFloor GenerateMapFloor(CMSEntity mapModel, CMSEntity classDificultyCoefficient = null, bool platforms = true,
         bool puddles = true, bool enemies = true, bool boxes = true)
     {
         MapFloor floor = new MapFloor(maxOffset);
+
+        TagClassDificultyCoeffiecent tagCDC = null;
+        if (classDificultyCoefficient != null)
+        {
+            tagCDC = classDificultyCoefficient.Get<TagClassDificultyCoeffiecent>();
+        }
 
         if (platforms)
         {
@@ -128,17 +140,17 @@ public class MapGenerator
         if (puddles)
         {
             TagMapPuddles tagMPud = mapModel.Get<TagMapPuddles>();
-            GeneratePuddles(floor, tagMPud.PlacesCount, tagMPud.P);
+            GeneratePuddles(floor, tagMPud.StandartDistanceBetween, tagCDC == null ? 1 : tagCDC.traps);
         }
         if (enemies)
         {
             TagMapEnemies tagME = mapModel.Get<TagMapEnemies>();
-            GenerateEnemies(floor, tagME.PlacesCount, tagME.P);
+            GenerateEnemies(floor, tagME.StandartDistanceBetween, tagCDC == null ? 1 : tagCDC.enemies);
         }
         if (boxes)
         {
             TagMapBoxes tagMB = mapModel.Get<TagMapBoxes>();
-            GenerateBoxes(floor, tagMB.PlacesCount, tagMB.P);
+            GenerateBoxes(floor, tagMB.StandartDistanceBetween, tagCDC == null ? 1 : tagCDC.objects);
         }
 
         return floor;
@@ -193,10 +205,10 @@ public class MapGenerator
         return (newMinLength, newMaxLength);
     }
 
-    public void GeneratePuddles(MapFloor floor, int placesCount, float p)
+    public void GeneratePuddles(MapFloor floor, int standartDistance, float p)
     {
         int mapLength = floor.Length;
-        int spotsCount = (int)(placesCount * p);
+        int spotsCount = (int)(mapLength / (standartDistance * 2) * p);
         if (spotsCount == 0) return;
         List<int> puddleSpotNumbers = DistributeSpots(floor, spotsCount);
 
@@ -208,10 +220,10 @@ public class MapGenerator
         }
     }
 
-    public void GenerateEnemies(MapFloor floor, int placesCount, float p)
+    public void GenerateEnemies(MapFloor floor, int standartDistance, float p)
     {
         int mapLength = floor.Length;
-        int spotsCount = (int)(placesCount * p);
+        int spotsCount = (int)(mapLength / (standartDistance * 2) * p);
         if (spotsCount == 0) return;
         List<int> enemySpotNumbers = DistributeSpots(floor, spotsCount);
 
@@ -223,9 +235,10 @@ public class MapGenerator
         }
     }
 
-    public void GenerateBoxes(MapFloor floor, int placesCount, float p)
+    public void GenerateBoxes(MapFloor floor, int standartDistance, float p)
     {
-        int spotsCount = (int)(placesCount * p);
+        int mapLength = floor.Length;
+        int spotsCount = (int)(mapLength / (standartDistance * 2) * p);
         if (spotsCount == 0) return;
         List<int> BoxSpotNumbers = DistributeSpots(floor, spotsCount);
 

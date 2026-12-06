@@ -5,7 +5,6 @@ using UnityEngine;
 [Serializable]
 public class TagMapPuddles : EntityComponentDefinition
 {
-    public int PlacesCount;
-    public float P;
+    public int StandartDistanceBetween;
     public Vector2Int MinMaxLength;
 }

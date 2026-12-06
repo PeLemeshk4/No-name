@@ -17,17 +17,16 @@ public class SliderOfController : MonoBehaviour
         slider = GetComponent<Slider>();
         slider.interactable = false;
 
-        this.controller = controller;
-
         slider.minValue = 0.0f;
         slider.maxValue = controller.MaxValue;
+        slider.value = controller.Value;
+        controller.ValueChanged += ValueChanged;
 
         enabled = true;
     }
-    
-    private void Update()
+
+    private void ValueChanged(object o, ValueChangedEventArgs<float> e)
     {
-        slider.value =
-            controller.Value / controller.MaxValue * slider.maxValue;
+        slider.value = e.Value;
     }
 }

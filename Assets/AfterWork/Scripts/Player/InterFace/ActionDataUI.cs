@@ -6,7 +6,7 @@ public class ActionDataUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI textMeshPro;
 
-    private PlayerActionTracker actionTracker;
+    private PlayerRunData runData;
 
     void Awake()
     {
@@ -16,8 +16,8 @@ public class ActionDataUI : MonoBehaviour
     {
         textMeshPro = GetComponent<TextMeshProUGUI>();
 
-        actionTracker = aT;
-        actionTracker.Changed += DataChanged;
+        runData = aT.RunData;
+        aT.Changed += DataChanged;
         UpdateInterface();
 
         enabled = true;
@@ -30,13 +30,13 @@ public class ActionDataUI : MonoBehaviour
 
     private void UpdateInterface()
     {
-        textMeshPro.text = "Total Time: " + actionTracker.TotalTime.ToString() + "\n"
-            + "Dash Count: " + actionTracker.DashCount.ToString() + "\n"
-            + "Attack Count: " + actionTracker.AttackCount.ToString() + "\n"
-            + "Idle Time: " + actionTracker.IdleTime.ToString() + "\n"
-            + "Stealth Time: " + actionTracker.StealthTime.ToString() + "\n"
-            + "Killed Enemies: " + actionTracker.KilledEnemies.ToString() + "\n"
-            + "Destroyed Boxes : " + actionTracker.DestroyedBoxes.ToString();
+        textMeshPro.text = "Total Time: " + runData[DataTypes.TotalRunTime].ToString() + "\n"
+            + "Dash Count: " + runData[DataTypes.AverageDash].ToString() + "\n"
+            + "Attack Count: " + runData[DataTypes.AverageAttack].ToString() + "\n"
+            + "Idle Time: " + runData[DataTypes.IdleTime].ToString() + "\n"
+            + "Stealth Time: " + runData[DataTypes.StealthTime].ToString() + "\n"
+            + "Killed Enemies: " + runData[DataTypes.KilledEnemies].ToString() + "\n"
+            + "Destroyed Boxes : " + runData[DataTypes.DestroyedObjects].ToString();
 
     }
 }

@@ -15,7 +15,7 @@ public class HealthController : Controller
     public void Init(TagHealth tagHealth)
     {
         this.tagHealth = tagHealth;
-        value = tagHealth.MaxHealth;
+        Value = tagHealth.MaxHealth;
 
         enabled = true;
     }
@@ -23,10 +23,10 @@ public class HealthController : Controller
     public override bool TryConsume(float amount)
     {
         if (tagHealth.IsEndless) return true;
-        if (value <= 0) return false;
+        if (Value <= 0) return false;
 
-        value -= amount;
-        if (value <= 0)
+        Value -= amount;
+        if (Value <= 0)
         {
             HealthIsNull?.Invoke(this, new EventArgs());
         }

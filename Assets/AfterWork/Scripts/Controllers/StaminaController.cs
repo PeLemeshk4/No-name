@@ -11,7 +11,7 @@ public class StaminaController : Controller
     public void Init(TagStamina tagStamina)
     {
         this.tagStamina = tagStamina;
-        value = tagStamina.MaxValue;
+        Value = tagStamina.MaxValue;
 
         enabled = true;
     }
@@ -20,15 +20,15 @@ public class StaminaController : Controller
     {
         if (isRegenActive)
         {
-            if (value < tagStamina.MaxValue)
+            if (Value < tagStamina.MaxValue)
             {
-                if (value + tagStamina.RegenRate * Time.fixedDeltaTime <= tagStamina.MaxValue)
+                if (Value + tagStamina.RegenRate * Time.fixedDeltaTime <= tagStamina.MaxValue)
                 {
-                    value += tagStamina.RegenRate * Time.fixedDeltaTime;
+                    Value += tagStamina.RegenRate * Time.fixedDeltaTime;
                 }
                 else
                 {
-                    value = tagStamina.MaxValue;
+                    Value = tagStamina.MaxValue;
                 }
             }            
         }
@@ -43,8 +43,8 @@ public class StaminaController : Controller
         if (tagStamina.IsEndless) return true;
 
         isRegenActive = false;
-        if (value <= amount) return false;
-        value -= amount;
+        if (Value <= amount) return false;
+        Value -= amount;
         return true;
     }
 }

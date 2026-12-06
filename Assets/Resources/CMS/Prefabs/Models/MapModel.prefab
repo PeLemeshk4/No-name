@@ -56,19 +56,16 @@ MonoBehaviour:
     - rid: 6796072783102607434
       type: {class: TagMapEnemies, ns: , asm: Assembly-CSharp}
       data:
-        PlacesCount: 18
-        P: 0.7
+        StandartDistanceBetween: 15
     - rid: 6796072849793089610
       type: {class: TagMapPuddles, ns: , asm: Assembly-CSharp}
       data:
-        PlacesCount: 10
-        P: 0.7
+        StandartDistanceBetween: 30
         MinMaxLength: {x: 3, y: 3}
     - rid: 6796073167531016266
       type: {class: TagMapBoxes, ns: , asm: Assembly-CSharp}
       data:
-        PlacesCount: 18
-        P: 1
+        StandartDistanceBetween: 15
     - rid: 9155168327873855571
       type: {class: TagMapPlatforms, ns: , asm: Assembly-CSharp}
       data:

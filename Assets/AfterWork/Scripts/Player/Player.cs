@@ -1,18 +1,12 @@
-using NUnit.Framework.Constraints;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor.Rendering;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class Player : MonoBehaviour
 {
     private TagPlayer tagPlayer;
 
-    private PlayerInput playerInput;
+    private PlayerInputs playerInputs;
 
     private MoveAbility moveAbility;
     private JumpAbility jumpAbility;
@@ -60,17 +54,19 @@ public class Player : MonoBehaviour
     {
         enabled = false;
     }
-    public void Init(TagPlayer tagPlayer, AttackAbility attackAbility, StateManager stateManager, AnimationManager animationManager)
+    public void Init(TagPlayer tagPlayer, AttackAbility attackAbility, StateManager stateManager)
     {
         this.tagPlayer = tagPlayer;
 
-        playerInput = GetComponent<PlayerInput>();
-        playerInput.actions["Dash"].started += OnDashStarted;
-        playerInput.actions["Dash"].canceled += OnDashCanceled;
-        playerInput.actions["Attack"].canceled += OnAttackCanceled;
-        playerInput.actions["Attack"].started += OnAttackStarted;
-        playerInput.actions["Stealth"].started += OnStealthStarted;
-        playerInput.actions["Stealth"].canceled += OnStealthCanceled;
+        playerInputs = new PlayerInputs();
+        playerInputs.Game.Enable();
+        playerInputs.Game.Jump.started += OnJump;
+        playerInputs.Game.Dash.started += OnDashStarted;
+        playerInputs.Game.Dash.canceled += OnDashCanceled;
+        playerInputs.Game.Attack.started += OnAttackStarted;
+        playerInputs.Game.Attack.canceled += OnAttackCanceled;
+        playerInputs.Game.Stealth.started += OnStealthStarted;
+        playerInputs.Game.Stealth.canceled += OnStealthCanceled;
 
         moveAbility = GetComponent<MoveAbility>();
         jumpAbility = GetComponent<JumpAbility>();
@@ -89,6 +85,18 @@ public class Player : MonoBehaviour
         sM.AddBlockedState(States.Attack, () => activeWeapon.Weapon.IsAttacking);        
 
         enabled = true;
+    }
+    private void OnDestroy()
+    {
+        playerInputs.Game.Disable();
+        playerInputs.Game.Jump.started -= OnJump;
+        playerInputs.Game.Dash.started -= OnDashStarted;
+        playerInputs.Game.Dash.canceled -= OnDashCanceled;
+        playerInputs.Game.Attack.started -= OnAttackStarted;
+        playerInputs.Game.Attack.canceled -= OnAttackCanceled;
+        playerInputs.Game.Stealth.started -= OnStealthStarted;
+        playerInputs.Game.Stealth.canceled -= OnStealthCanceled;
+        playerInputs.Dispose();
     }
 
     private void Update()
@@ -196,6 +204,7 @@ public class Player : MonoBehaviour
         else if (rb.linearVelocityY > 0) sM.SetState(States.Jump);
         else if (rb.linearVelocityY < 0) sM.SetState(States.Fall);
 
+        moveDirection = playerInputs.Game.Move.ReadValue<float>();
         moveAbility.Direction = moveDirection;
         characterDirection = moveDirection != 0 ? moveDirection : characterDirection;
 
@@ -245,12 +254,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnMove(InputValue value)
-    {
-        moveDirection = value.Get<float>();
-    }
-
-    private void OnJump()
+    private void OnJump(InputAction.CallbackContext context)
     {
         wantJump = true;
         currentBufferTime = 0.0f;

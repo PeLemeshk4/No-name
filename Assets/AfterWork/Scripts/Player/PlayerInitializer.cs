@@ -66,6 +66,6 @@ public class PlayerInitializer : Initializer
         soundMaker.Init();
         SoundManager = new SoundManager(model.Get<TagStatesAndVolumes>(), StateManager, soundMaker);
 
-        player.Init(model.Get<TagPlayer>(), AttackAbility, StateManager, AnimationManager);
+        player.Init(model.Get<TagPlayer>(), AttackAbility, StateManager);
     }
 }

@@ -95,8 +95,6 @@ public class MapBuilder : MonoBehaviour
                 }
             }
         }
-
-        
     }
 
     public List<GameObject> BuildEnemies(MapFloor floor, Tilemap tileMap, GameObject enemyPfb, CMSEntity enemyModel)
@@ -106,10 +104,10 @@ public class MapBuilder : MonoBehaviour
         {
             foreach ((TypeEnemy, int) enemyData in floor.Enemies[i])
             {
-                GameObject enemyObject = Factory.Create(enemyPfb, enemyModel);
-                enemyObject.transform.parent = tileMap.transform;
-                enemyObject.transform.localPosition = new Vector3(enemyData.Item2, floor.Platforms[i].Y + 1, 0);
-                enemies.Add(enemyObject);
+                GameObject enemyGObj = Factory.Create(enemyPfb, enemyModel);
+                enemyGObj.transform.parent = tileMap.transform;
+                enemyGObj.transform.localPosition = new Vector3(enemyData.Item2, floor.Platforms[i].Y + 1, 0);
+                enemies.Add(enemyGObj);
             }
         }
         return enemies;
@@ -122,12 +120,27 @@ public class MapBuilder : MonoBehaviour
         {
             foreach (int x in floor.Boxes[i])
             {
-                GameObject boxObject = Factory.Create(boxPfb, boxModel);
-                boxObject.transform.parent = tileMap.transform;
-                boxObject.transform.localPosition = new Vector3(x, floor.Platforms[i].Y + 1, 0);
-                boxes.Add(boxObject);
+                GameObject boxGObj = Factory.Create(boxPfb, boxModel);
+                boxGObj.transform.parent = tileMap.transform;
+                boxGObj.transform.localPosition = new Vector3(x, floor.Platforms[i].Y + 1, 0);
+                boxes.Add(boxGObj);
             }
         }
         return boxes;
+    }
+
+    public GameObject BuildEndRun(int lengthMap, GameObject endRunPfb, Transform playerTransform)
+    {
+        GameObject endRunGObj = GameObject.Instantiate(endRunPfb, transform);
+        EndRun endRun = endRunGObj.GetComponent<EndRun>();
+        endRun.transform.localPosition = new Vector3(lengthMap - 10, 0, 0);
+        endRun.Init(playerTransform);
+        return endRunGObj;
+    }
+
+    public void ClearMap()
+    {
+        lowerPlatform.ClearAllTiles();
+        upperPlatform.ClearAllTiles();
     }
 }

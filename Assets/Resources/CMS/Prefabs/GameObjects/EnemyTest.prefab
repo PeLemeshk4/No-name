@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1521633722546857797}
   - component: {fileID: 7202660835453657801}
   - component: {fileID: -3196999174581898373}
+  - component: {fileID: -2568004909732807748}
   m_Layer: 0
   m_Name: EnemyTest
   m_TagString: Untagged
@@ -186,8 +187,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3281ba263c3c86b48b911a3cfba6709e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTestInitializer
+  autoInit: 0
+  model: {fileID: 0}
   healthController: {fileID: 0}
   attackHandler: {fileID: 0}
+  enemyTest: {fileID: 0}
 --- !u!114 &7202660835453657801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,6 +216,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 647d582ae8bfdcb4993bd5f35ecc500a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHandler
+--- !u!114 &-2568004909732807748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4320563574935854998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57fce3830f60620428c92d19c101cce4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTest
 --- !u!1001 &3531339915214019948
 PrefabInstance:
   m_ObjectHideFlags: 0
