@@ -123,12 +123,20 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ai.inference": {
+<<<<<<< Updated upstream
       "version": "2.6.0",
+=======
+      "version": "2.5.0",
+>>>>>>> Stashed changes
       "depth": 0,
       "source": "registry",
       "dependencies": {
         "com.unity.burst": "1.8.17",
+<<<<<<< Updated upstream
         "com.unity.dt.app-ui": "1.3.6",
+=======
+        "com.unity.dt.app-ui": "1.3.3",
+>>>>>>> Stashed changes
         "com.unity.collections": "2.4.3",
         "com.unity.nuget.newtonsoft-json": "3.2.1",
         "com.unity.modules.imageconversion": "1.0.0"
@@ -177,6 +185,7 @@
       },
       "url": "https://packages.unity.com"
     },
+<<<<<<< Updated upstream
     "com.unity.editorcoroutines": {
       "version": "1.0.1",
       "depth": 1,
@@ -184,6 +193,8 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+=======
+>>>>>>> Stashed changes
     "com.unity.ext.nunit": {
       "version": "2.0.5",
       "depth": 1,

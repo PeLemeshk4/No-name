@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 using System;
 using System.Collections.Generic;
 using Unity.InferenceEngine;
@@ -12,6 +13,12 @@ public enum PlayerClass
 }
 
 public class AIClassifier : IDisposable
+=======
+using Unity.InferenceEngine;
+using UnityEngine;
+
+public class AIClassifier
+>>>>>>> Stashed changes
 {
     private ModelAsset modelAsset;
     private Model runtimeModel;
@@ -24,6 +31,7 @@ public class AIClassifier : IDisposable
         worker = new Worker(runtimeModel, BackendType.GPUCompute);
     }
 
+<<<<<<< Updated upstream
     public PlayerClass GetCLass(List<float> data)
     {
         float[] d = new float[data.Count];
@@ -76,5 +84,11 @@ public class AIClassifier : IDisposable
     {
         worker?.Dispose();
         worker = null;
+=======
+    public int GetClass()
+    {
+        Debug.Log(runtimeModel.inputs[0].shape);
+        return -1;
+>>>>>>> Stashed changes
     }
 }
