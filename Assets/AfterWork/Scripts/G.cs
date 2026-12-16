@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
-<<<<<<< Updated upstream
 using System.IO;
-=======
->>>>>>> Stashed changes
 using Unity.InferenceEngine;
 using UnityEngine;
 using UnityEngine.Profiling;
@@ -26,9 +23,6 @@ public class G : MonoBehaviour
     private GameObject boxPfb;
     private GameObject mapPfb;
     private GameObject endRunPfb;
-
-    private ModelAsset modelAsset;
-    private AIClassifier classifier;
 
     private MapGenerator mapGenerator;
     private MapBuilder mapBuilder;
@@ -69,15 +63,8 @@ public class G : MonoBehaviour
         enemyModel = CMS.Get<CMSEntity>("CMS/Prefabs/Models/Entities/EnemyTestModel");
         boxModel = CMS.Get<CMSEntity>("CMS/Prefabs/Models/BoxModel");
         mapModel = CMS.Get<CMSEntity>("CMS/Prefabs/Models/MapModel");
-<<<<<<< Updated upstream
         currentClassDificultyCoefficient = CMS.Get<CMSEntity>("CMS/Prefabs/Models/ClassDificultyCoefficients/CurrentDificultyCoefficients");
         wariorClassDificultyCoefficient = CMS.Get<CMSEntity>("CMS/Prefabs/Models/ClassDificultyCoefficients/WariorDificultyCoefficientModel");
-=======
-        modelAsset = Resources.Load<ModelAsset>("Classifier");
-
-        classifier = new AIClassifier(modelAsset);
-        classifier.GetClass();
->>>>>>> Stashed changes
 
         cam = GameObject.FindGameObjectWithTag("MainCamera");
         playerActionTracker = gameObject.AddComponent<PlayerActionTracker>();
