@@ -69,7 +69,7 @@ MonoBehaviour:
     - rid: 9155168327873855571
       type: {class: TagMapPlatforms, ns: , asm: Assembly-CSharp}
       data:
-        Count: 30
-        MinLength: 15
+        Count: 25
+        MinLength: 7
         MaxLength: 25
         TotalLength: 450

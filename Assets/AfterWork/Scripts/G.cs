@@ -1,12 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Unity.InferenceEngine;
 using UnityEngine;
 using UnityEngine.Profiling;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class G : MonoBehaviour
 {
+    private ModelAsset modelAsset;
+    private AIClassifier classifier;
+
     private CMSEntity playerModel;
     private CMSEntity enemyModel;
     private CMSEntity boxModel;
@@ -51,6 +55,7 @@ public class G : MonoBehaviour
         enemyPfb = Resources.Load<GameObject>("CMS/Prefabs/GameObjects/EnemyTest");       
         boxPfb = Resources.Load<GameObject>("CMS/Prefabs/GameObjects/Map/Box");        
         endRunPfb = Resources.Load<GameObject>("CMS/Prefabs/GameObjects/Map/EndRun");
+        modelAsset = Resources.Load<ModelAsset>("Classifier");
     }
     private void Init()
     {
@@ -66,6 +71,7 @@ public class G : MonoBehaviour
         actionDataUI = GameObject.FindGameObjectWithTag("ActionData").GetComponent<ActionDataUI>();
         staminaPlayerSlider = GameObject.FindGameObjectWithTag("StaminaBar").GetComponent<SliderOfController>();
         healthPlayerSlider = GameObject.FindGameObjectWithTag("HealthBar").GetComponent<SliderOfController>();
+        classifier = new AIClassifier(modelAsset);
     }
 
     private void StartMainScene()
@@ -175,6 +181,7 @@ public class G : MonoBehaviour
     private void RunEnded(object o, EventArgs e)
     {
         Debug.Log("End");
+        Debug.Log(classifier.GetCLass(playerActionTracker.GetData()));
         SaveActionData();
         RestartMainScene();
     }
@@ -208,5 +215,10 @@ public class G : MonoBehaviour
             { States.Stealth, 0 },
             { States.StealthRun, 0 }
         };
+    }
+
+    private void OnDestroy()
+    {
+        classifier.Dispose();
     }
 }

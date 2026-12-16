@@ -20,6 +20,7 @@ public class PlayerRunData
 {
     private List<float> data = new List<float>();
 
+    public List<float> Data {  get { return data; } }
     public float EnemyCount { get; set; } = 1;
     public float ObjectsCount { get; set; } = 1;
 
@@ -137,6 +138,11 @@ public class PlayerActionTracker : MonoBehaviour
     public void StopTracking()
     {
         isTracking = false;
+    }
+
+    public List<float> GetData()
+    {
+        return RunData.Data;
     }
 
     public void ResetData()
